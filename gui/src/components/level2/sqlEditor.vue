@@ -339,11 +339,11 @@ const toJson = () => {
 }
 
 .operateRow {
-    background: white;
+    background: var(--el-bg-color);
     padding: 2px;
     gap: 5px;
     display: flex;
-    border-bottom: 1px solid #ddd;
+    border-bottom: 1px solid var(--el-border-color-light);
 }
 
 :deep(.el-link) {
@@ -354,12 +354,12 @@ const toJson = () => {
 
 :deep(.el-link):hover {
     border: 1px solid #a2cfff;
-    background: #ebf6ff;
+    background: var(--el-fill-color-light);
 }
 
 .subTable {
-    border-left: 1px solid #E4E7ED;
-    background: white;
+    border-left: 1px solid var(--el-border-color-light);
+    background: var(--el-bg-color);
 }
 
 #tree {
@@ -370,9 +370,9 @@ const toJson = () => {
 
 .leftOperate {
     width: 200px;
-    border-right: 1px solid #ccc;
-    border-left: 1px solid #E4E7ED;
-    background: white;
+    border-right: 1px solid var(--el-border-color);
+    border-left: 1px solid var(--el-border-color-light);
+    background: var(--el-bg-color);
     padding: 5px;
     height: calc(100% - 10px);
     gap: 2px
@@ -384,12 +384,12 @@ const toJson = () => {
     .menuUl > p {
         margin: 0;
         cursor: pointer;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.47);
+        border-bottom: 1px solid var(--el-border-color-lighter);
         padding: 5px 1.5em;
         font-size: 12px;
         
         &:hover {
-            background-color: #eee;
+            background-color: var(--el-fill-color-light);
         }
     }
     
@@ -399,10 +399,10 @@ const toJson = () => {
         font-size: 14px;
         text-align: left;
         border-radius: 3px;
-        background-color: #fff;
-        color: black;
+        background-color: var(--el-bg-color-overlay);
+        color: var(--el-text-color-primary);
         list-style: none;
-        border: 1px solid #ccc;
+        border: 1px solid var(--el-border-color);
         padding: 0;
         
     }
@@ -411,9 +411,9 @@ const toJson = () => {
 .hideTable {
     text-align: center;
     cursor: pointer;
-    border-top: 1px solid #ebeef5;
-    border-left: 1px solid #ebeef5;
-    border-right: 1px solid #ebeef5;
+    border-top: 1px solid var(--el-border-color-light);
+    border-left: 1px solid var(--el-border-color-light);
+    border-right: 1px solid var(--el-border-color-light);
     border-top-left-radius: 4px;
     border-top-right-radius: 4px;
     height: 21px;
@@ -421,7 +421,7 @@ const toJson = () => {
 }
 
 .hideTable:hover {
-    background: #EEEEEE;
+    background: var(--el-fill-color);
 }
 
 :deep(.el-table .cell) {

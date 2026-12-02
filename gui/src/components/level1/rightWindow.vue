@@ -133,6 +133,6 @@ defineExpose({
 }
 
 :deep(.el-tabs__header) {
-    background: white;
+    background: var(--el-bg-color);
 }
 </style>

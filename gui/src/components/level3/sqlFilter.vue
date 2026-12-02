@@ -194,7 +194,7 @@ defineExpose({switchFilter, addParam,getSearchLength,showSearchPanel})
 	background: rgba(64, 158, 255, 0.3);
 
 	& .el-button {
-		color: black !important;
+		color: var(--el-text-color-primary) !important;
 	}
 }
 
@@ -216,7 +216,7 @@ defineExpose({switchFilter, addParam,getSearchLength,showSearchPanel})
 }
 
 .topSelect {
-	background: white;
+	background: var(--el-bg-color);
 	width: 100%;
 	border: 1px solid var(--el-border-color-light);
 
