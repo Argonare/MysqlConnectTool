@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 
-import {nextTick, onMounted, ref, watch} from 'vue'
+import {computed, nextTick, onMounted, ref, watch} from 'vue'
 
 onMounted(() => {
     
@@ -38,6 +38,13 @@ const store = useStore()
 const connectDialog = ref(null)
 const connectTree = ref(null)
 const rightWindow = ref(null)
+
+const isDark = computed(() => store.state.theme === 'dark')
+
+// 切换白色/黑色主题
+const toggleTheme = () => {
+    store.commit('set_theme', isDark.value ? 'light' : 'dark')
+}
 
 const connectData = (params: Object) => {
     connectTree.value.addData(params)
@@ -135,7 +142,14 @@ const nodeDelete=(key)=>{
                     预设
                 </div>
             </div>
-            
+            <div class="flex flexColumn iconItem justCenter rightItem" @click="toggleTheme"
+                 :title="isDark ? '切换到白色主题' : '切换到黑色主题'" id="theme-toggle">
+                <MoonIcon v-if="isDark" class="btnIcon"/>
+                <SunnyIcon v-else class="btnIcon"/>
+                <div>
+                    {{ isDark ? '白色' : '黑色' }}
+                </div>
+            </div>
         </el-col>
         <el-col :span="24" class="flex heightMax ">
             <div class=" white" id="left-tree">
@@ -201,13 +215,17 @@ const nodeDelete=(key)=>{
 }
 
 .white {
-    background: white;
+    background: var(--el-bg-color);
 }
 
 footer {
     height: 20px;
     width: 100%;
     background: #ccc;
+}
+
+.dark footer {
+    background: #2b2b2b;
 }
 
 .menuClass {
@@ -255,6 +273,10 @@ footer {
     display: flex;
     flex-wrap: wrap;
     height: calc(100% - 20px);
+}
+
+.dark .scroll {
+    background-color: #1d1e1f;
 }
 
 </style>

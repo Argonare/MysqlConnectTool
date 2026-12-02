@@ -385,12 +385,12 @@ const getTypeImg = (data) => {
     .menuUl > p {
         margin: 0;
         cursor: pointer;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.47);
+        border-bottom: 1px solid var(--el-border-color-lighter);
         padding: 5px 1.5em;
         font-size: 12px;
         
         &:hover {
-            background-color: #eee;
+            background-color: var(--el-fill-color-light);
         }
     }
     
@@ -400,10 +400,10 @@ const getTypeImg = (data) => {
         font-size: 14px;
         text-align: left;
         border-radius: 3px;
-        background-color: #fff;
-        color: black;
+        background-color: var(--el-bg-color-overlay);
+        color: var(--el-text-color-primary);
         list-style: none;
-        border: 1px solid #ccc;
+        border: 1px solid var(--el-border-color);
         padding: 0;
         
     }

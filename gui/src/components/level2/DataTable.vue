@@ -503,7 +503,7 @@ const onDelete = (key) => {
 }
 
 .topButton {
-    background: white;
+    background: var(--el-bg-color);
     width: 100%;
     border-left: 1px solid var(--el-border-color-light);
     
@@ -520,7 +520,7 @@ const onDelete = (key) => {
 }
 
 .bottomCheck {
-    background: white;
+    background: var(--el-bg-color);
     display: flex;
     padding-right: 1em;
     
@@ -558,12 +558,12 @@ const onDelete = (key) => {
     .dataUl > p {
         margin: 0;
         cursor: pointer;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.47);
+        border-bottom: 1px solid var(--el-border-color-lighter);
         padding: 5px 1.5em;
         font-size: 12px;
         
         &:hover {
-            background-color: #eee;
+            background-color: var(--el-fill-color-light);
         }
     }
     
@@ -573,10 +573,10 @@ const onDelete = (key) => {
         font-size: 14px;
         text-align: left;
         border-radius: 3px;
-        background-color: #fff;
-        color: black;
+        background-color: var(--el-bg-color-overlay);
+        color: var(--el-text-color-primary);
         list-style: none;
-        border: 1px solid #ccc;
+        border: 1px solid var(--el-border-color);
         padding: 0;
         
     }
@@ -600,8 +600,12 @@ const onDelete = (key) => {
     background: rgb(247, 236, 254);
 }
 
+.dark :deep(.changed) {
+    background: #3b2f47;
+}
+
 :deep(.headCell .cell) {
-    color: #333;
+    color: var(--el-text-color-primary);
     font-size: 10px;
 }
 
@@ -616,8 +620,8 @@ const onDelete = (key) => {
 
 :deep(.ipt):focus {
     border: 1px solid #409EFF !important;
-    background: white !important;
-    color: black !important;
+    background: var(--el-bg-color) !important;
+    color: var(--el-text-color-primary) !important;
 }
 
 :deep(.el-popper) {
@@ -631,7 +635,7 @@ const onDelete = (key) => {
 }
 
 :deep(.ipt):hover {
-    background: rgb(245, 247, 250);
+    background: var(--el-fill-color-light);
 }
 
 :deep(.subCell) {
@@ -651,7 +655,7 @@ const onDelete = (key) => {
 
 .el-pagination {
     width: 100%;
-    background: white;
+    background: var(--el-bg-color);
     padding: 5px 10px
 }
 

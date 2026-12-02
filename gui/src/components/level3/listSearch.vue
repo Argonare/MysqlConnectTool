@@ -78,8 +78,8 @@ defineExpose({setDefaultValue})
 .market-details-container {
     padding: 0.8em;
     width: 15em;
-    background: white;
-    border: 1px solid #eee;
+    background: var(--el-bg-color-overlay);
+    border: 1px solid var(--el-border-color-lighter);
     box-shadow: var(--el-box-shadow-light);
 }
 
@@ -89,7 +89,7 @@ defineExpose({setDefaultValue})
     border-radius: 3px;
     
     &:hover {
-        background: #eee;
+        background: var(--el-fill-color-light);
     }
 }
 

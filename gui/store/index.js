@@ -7,7 +7,8 @@ export default createStore({
         tableData: {},
         connectList: [],
         lastConnect: null,
-        lastDatabase: {}
+        lastDatabase: {},
+        theme: 'light' // 主题：light 白色 / dark 黑色
     },
     mutations: {
         getTabs(state){
@@ -47,6 +48,11 @@ export default createStore({
             }
 
         },
+        // 切换主题
+        set_theme(state, theme) {
+            state.theme = theme;
+            applyTheme(theme);
+        },
         // 设置当前激活的tab
         set_active_index(state, index) {
             if (state.openTab.length > 10) {
@@ -60,6 +66,21 @@ export default createStore({
     modules: {}
 
 })
+
+// 将主题应用到页面根元素，并记录到本地
+export function applyTheme(theme) {
+    const dark = theme === 'dark';
+    const rootEl = document.documentElement;
+    rootEl.classList.toggle('dark', dark);
+    rootEl.style.colorScheme = dark ? 'dark' : 'light';
+    document.body.style.backgroundColor = dark ? '#141414' : '#ffffff';
+    localStorage.setItem('theme', theme);
+}
+
+// 读取上次选择的主题，默认白色
+export function getSavedTheme() {
+    return localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
+}
 
 export function useStore() {
     return baseUseStore()
